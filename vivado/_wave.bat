@@ -1,0 +1,1 @@
+xsim wave.wdb --gui

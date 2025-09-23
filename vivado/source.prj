@@ -1,0 +1,26 @@
+sv work ../rtl/package/PKG_REG.sv 
+sv work ../rtl/package/PKG_ISP.sv 
+sv work ../rtl/common/ISP_FIFO.sv 
+sv work ../rtl/common/ISP_RAM.sv 
+sv work ../rtl/common/ISP_SYNC.sv 
+sv work ../rtl/isp_crop/ISP_CROP_INFO.sv 
+sv work ../rtl/isp_crop/ISP_CROP_CORE.sv 
+sv work ../rtl/isp_crop/ISP_CROP_OUT.sv 
+sv work ../rtl/isp_crop/ISP_CROP.sv 
+sv work ../rtl/isp_dpc/ISP_DPC_INFO.sv 
+sv work ../rtl/isp_dpc/ISP_DPC_CTRL.sv 
+sv work ../rtl/isp_dpc/ISP_DPC_BUFF.sv 
+sv work ../rtl/isp_dpc/ISP_DPC_PIX.sv 
+sv work ../rtl/isp_dpc/ISP_DPC_CORE.sv 
+sv work ../rtl/isp_dpc/ISP_DPC.sv 
+sv work ../rtl/ISP_REG.sv 
+sv work ../rtl/ISP_TOP.sv 
+sv work ../rtl_sim/package/PKG_FUNCS.sv
+sv work ../rtl_sim/package/PKG_DPI.sv
+sv work ../rtl_sim/class/IMAGE_DATA.sv
+sv work ../rtl_sim/ISP_REG_CTRL.sv
+sv work ../rtl_sim/IMAGE.sv
+sv work ../rtl_sim/IMAGE_RCV.sv
+sv work ../rtl_sim/TB.sv
+sv work ../rtl_sim/TOP.sv
+

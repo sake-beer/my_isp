@@ -1,0 +1,18 @@
+BEGIN 1:ISP_DPC:fast:work
+    CLK :  1:TOP:fast:work
+    RST_X :  1:TOP:fast:work
+END 
+BEGIN 1:IMAGE_RCV:fast__1:work
+    ISP :  1:IMAGE_RCV:fast__1:work
+END 
+BEGIN 1:ISP_CROP:fast:work
+    RST_X :  1:TOP:fast:work
+    CLK :  1:TOP:fast:work
+END 
+BEGIN 1:ISP_TOP:fast:work
+    crop_out :  1:TOP:fast:work
+    dpc_out :  1:TOP:fast:work
+END 
+BEGIN 1:IMAGE_RCV:fast:work
+    ISP :  1:IMAGE_RCV:fast:work
+END 

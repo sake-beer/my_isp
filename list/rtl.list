@@ -1,0 +1,17 @@
+../rtl/package/PKG_REG.sv
+../rtl/package/PKG_ISP.sv
+../rtl/common/ISP_FIFO.sv
+../rtl/common/ISP_RAM.sv
+../rtl/common/ISP_SYNC.sv
+../rtl/isp_crop/ISP_CROP_INFO.sv
+../rtl/isp_crop/ISP_CROP_CORE.sv
+../rtl/isp_crop/ISP_CROP_OUT.sv
+../rtl/isp_crop/ISP_CROP.sv
+../rtl/isp_dpc/ISP_DPC_INFO.sv
+../rtl/isp_dpc/ISP_DPC_CTRL.sv
+../rtl/isp_dpc/ISP_DPC_BUFF.sv
+../rtl/isp_dpc/ISP_DPC_PIX.sv
+../rtl/isp_dpc/ISP_DPC_CORE.sv
+../rtl/isp_dpc/ISP_DPC.sv
+../rtl/ISP_REG.sv
+../rtl/ISP_TOP.sv
