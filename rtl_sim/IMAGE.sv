@@ -11,11 +11,7 @@ module IMAGE
     output st_isp_in    ISP_IN  ,
     output logic        DONE 
 );
-<<<<<<< HEAD
     localparam string P_SOURCE_PPM = "../image/source.ppm";
-=======
-    localparam string P_SOURCE_PPM = "./image/source.ppm";
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     localparam P_FCYCLE     = 1;
     localparam P_VOB_NUM    = 4;
     localparam P_VBLANK_NUM = 8;
@@ -50,21 +46,13 @@ module IMAGE
         int r;
         int header[4];
         timer       = DPI_TIMER::acquire();
-<<<<<<< HEAD
-        r = DPI_TIMER::reset( timer );
-=======
         DPI_TIMER::reset( timer );
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
         $display( "(IMAGE) start [real-time=%.2f]", DPI_TIMER::val(timer) );
         im = new();
         r = DPI_PPM::load( P_SOURCE_PPM, header, im.data );
         im.set_header( header );
         $display( "(IMAGE) load_ppm done [real-time=%.2f]", DPI_TIMER::val(timer) );
-<<<<<<< HEAD
-        r = DPI_PPM::save( "output/source.ppm", im.header, im.data );
-=======
         r = DPI_PPM::save( "output/test.ppm", im.header, im.data );
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
         $display( "(IMAGE) save_ppm done [real-time=%.2f]", DPI_TIMER::val(timer) );
         fcycle      = P_FCYCLE;
         hcount      = im.width/4 + P_HBLANK_NUM;
@@ -85,16 +73,6 @@ module IMAGE
         im.add_blevel(128);
         im.set_bayer( info.flip );
         im.dead_vob(100);
-<<<<<<< HEAD
-        r = DPI_PPM::bayer( im.header, im.data, im.bayer, info.flip );
-        im.dead_pix(1000);
-        r = DPI_PPM::save_bayer( "output/source_bayer.ppm", im.header, im.bayer, info.flip );
-    end
-
-    final begin
-        int r;
-        r = DPI_TIMER::dispose( timer );
-=======
         im.dead_pix(50000);
         DPI_PPM::bayer( im.header, im.data, im.bayer, info.flip );
         r = DPI_PPM::save_bayer( "output/test_bayer.ppm", im.header, im.bayer, info.flip );
@@ -102,7 +80,6 @@ module IMAGE
 
     final begin
         DPI_TIMER::dispose( timer );
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     end
 
     default clocking cb@(posedge CLK);

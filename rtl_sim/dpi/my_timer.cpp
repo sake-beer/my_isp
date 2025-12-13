@@ -14,14 +14,8 @@ int32_t my_timer_acquire(){
     return -1;
 }
 
-<<<<<<< HEAD
-int32_t my_timer_reset( int32_t timer ){
-    if ( (my_timer >= 0) && (my_timer[timer] != NULL )  ) my_timer[timer]->Reset();
-    return 0;
-=======
 void    my_timer_reset( int32_t timer ){
     if ( (my_timer >= 0) && (my_timer[timer] != NULL )  ) my_timer[timer]->Reset();
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
 }
 
 double  my_timer_val( int32_t timer ){
@@ -29,14 +23,8 @@ double  my_timer_val( int32_t timer ){
     return 0.0;
 }
 
-<<<<<<< HEAD
-int32_t my_timer_dispose( int32_t timer ){
-    if ( (my_timer >= 0) && (my_timer[timer] != NULL )  ) delete my_timer[timer];
-    return 0;
-=======
 void    my_timer_dispose( int32_t timer ){
     if ( (my_timer >= 0) && (my_timer[timer] != NULL )  ) delete my_timer[timer];
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
 }
 
 

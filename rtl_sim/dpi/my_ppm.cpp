@@ -78,15 +78,9 @@ int32_t  my_ppm_save( const char *file, const int32_t header[4], const int32_t d
     return 0;
 }
 
-<<<<<<< HEAD
-int32_t  my_ppm_bayer( const int32_t header[4], const int32_t data[P_MAX_V][P_MAX_H][3], int32_t bayer[P_MAX_V][P_MAX_H], int32_t flip ){
-    if ( header[2] > P_MAX_V ) return 0;
-    if ( header[1] > P_MAX_H ) return 0;
-=======
 void     my_ppm_bayer( const int32_t header[4], const int32_t data[P_MAX_V][P_MAX_H][3], int32_t bayer[P_MAX_V][P_MAX_H], int32_t flip ){
     if ( header[2] > P_MAX_V ) return;
     if ( header[1] > P_MAX_H ) return;
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     for ( int v=0; v<header[2]; v++ ){
         for ( int h=0; h<header[1]; h++ ){
             if ( flip == 0 ){       // No-flip
@@ -100,11 +94,7 @@ void     my_ppm_bayer( const int32_t header[4], const int32_t data[P_MAX_V][P_MA
             }
         }
     }
-<<<<<<< HEAD
-    return 0;
-=======
     return;
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
 }
 
 int32_t  my_ppm_save_bayer( const char *file, const int32_t header[4], const int32_t bayer[P_MAX_V][P_MAX_H], int32_t flip ){

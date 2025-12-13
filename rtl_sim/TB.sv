@@ -32,12 +32,7 @@ module TB
     end
 
     final begin
-<<<<<<< HEAD
-        int r;
-        r = DPI_TIMER::dispose( timer );
-=======
         DPI_TIMER::dispose( timer );
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     end
 
     initial begin

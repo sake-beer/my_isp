@@ -12,11 +12,7 @@ module ISP_RAM
     // output
     output      logic[P_BITS-1:0]               DOUT    
 );
-<<<<<<< HEAD
-    logic[P_WORDS-1:0][P_BITS-1:0]    ram_data;
-=======
     logic[P_WORDS-1:0][P_BITS-1]    ram_data;
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     logic   wen;
     logic   ren;
     assign  wen = ~NCE & ~NWE;

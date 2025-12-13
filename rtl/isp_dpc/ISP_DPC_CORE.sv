@@ -18,15 +18,6 @@ module ISP_DPC_CORE
 // Wires
     typedef logic[11:0] t_d         ;
     struct packed {
-<<<<<<< HEAD
-        logic           init        ;
-        logic           inc         ;
-        logic[15:0]     vcount_p    ;
-        logic[15:0]     vcount      ;
-    } vcount;
-    struct packed {
-=======
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
         logic[1:0]      dpc_en      ;
         t_d[1:0]        thresh      ;
         st_dpc_ctrl     ctrl        ;
@@ -94,12 +85,6 @@ module ISP_DPC_CORE
     assign  data.del0       = RDQ.data              ;
 
 // Combination
-<<<<<<< HEAD
-    assign  vcount.init     = in.ctrl.vsync & in.ctrl.hsync;
-    assign  vcount.inc      = (in.ctrl.vob | in.ctrl.vpix)  & in.ctrl.hsync;
-    assign  vcount.vcount_p = (vcount.init)? '1 : (vcount.inc)? vcount.vcount + 'd1 : vcount.vcount;
-=======
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     assign  calc.dpc_en     = (in.ctrl.vob)? in.dpc_en[1] : (in.ctrl.vpix)? in.dpc_en[0] : 1'b0;
     assign  calc.thresh     = (in.ctrl.vob)? in.thresh[1] : in.thresh[0];
     assign  calc.en_p       = (in.trig)? 1'b1 : (out.hdone)? 1'b0 : calc.en;
@@ -135,16 +120,6 @@ module ISP_DPC_CORE
 // Flip-Flop
     always_ff @( negedge RST_X or posedge CLK ) begin
         if ( ~RST_X ) begin
-<<<<<<< HEAD
-            vcount.vcount   <= 'd0;
-        end else if ( vcount.init | vcount.inc ) begin
-            vcount.vcount   <= vcount.vcount_p;
-        end
-    end
-    always_ff @( negedge RST_X or posedge CLK ) begin
-        if ( ~RST_X ) begin
-=======
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
             calc.hsync_d    <= '0;
             out.hsync       <= 1'b0 ;
         end else begin

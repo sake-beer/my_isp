@@ -64,24 +64,6 @@ module ISP_DPC_PIX
     end
     assign  calc.corner     = (in.side_l | in.side_r) | (in.side_b | in.side_r);
     assign  calc.over[0]    = in.side_l | in.side_t | (data.targ > data.nb_p[0]);  // [0] LT
-<<<<<<< HEAD
-    assign  calc.over[1]    =             in.side_t | (data.targ > data.nb_p[1]);  // [1] T 
-    assign  calc.over[2]    = in.side_r | in.side_t | (data.targ > data.nb_p[2]);  // [2] RT
-    assign  calc.over[3]    = in.side_l |             (data.targ > data.nb_p[3]);  // [3] L 
-    assign  calc.over[4]    = in.side_r |             (data.targ > data.nb_p[4]);  // [4] R 
-    assign  calc.over[5]    = in.side_l | in.side_b | (data.targ > data.nb_p[5]);  // [5] LB
-    assign  calc.over[6]    =             in.side_b | (data.targ > data.nb_p[6]);  // [6] B 
-    assign  calc.over[7]    = in.side_r | in.side_b | (data.targ > data.nb_p[7]);  // [7] RB
-    assign  calc.over_all   = (&calc.over);
-    assign  calc.under[0]   = in.side_l | in.side_t | (data.targ_p < data.nb[0]);  // [0] LT
-    assign  calc.under[1]   =             in.side_t | (data.targ_p < data.nb[1]);  // [1] T 
-    assign  calc.under[2]   = in.side_r | in.side_t | (data.targ_p < data.nb[2]);  // [2] RT
-    assign  calc.under[3]   = in.side_l |             (data.targ_p < data.nb[3]);  // [3] L 
-    assign  calc.under[4]   = in.side_r |             (data.targ_p < data.nb[4]);  // [4] R 
-    assign  calc.under[5]   = in.side_l | in.side_b | (data.targ_p < data.nb[5]);  // [5] LB
-    assign  calc.under[6]   =             in.side_b | (data.targ_p < data.nb[6]);  // [6] B 
-    assign  calc.under[7]   = in.side_r | in.side_b | (data.targ_p < data.nb[7]);  // [7] RB
-=======
     assign  calc.over[1]    =             in.side_t | (data.targ > data.nb_p[0]);  // [1] T 
     assign  calc.over[2]    = in.side_r | in.side_t | (data.targ > data.nb_p[0]);  // [2] RT
     assign  calc.over[3]    = in.side_l |             (data.targ > data.nb_p[0]);  // [3] L 
@@ -98,7 +80,6 @@ module ISP_DPC_PIX
     assign  calc.under[5]   = in.side_l | in.side_b | (data.targ_p < data.nb[0]);  // [5] LB
     assign  calc.under[6]   =             in.side_b | (data.targ_p < data.nb[0]);  // [6] B 
     assign  calc.under[7]   = in.side_r | in.side_b | (data.targ_p < data.nb[0]);  // [7] RB
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     assign  calc.under_all  = (&calc.under);
     assign  calc.dead       = in.en & ~calc.corner & (calc.over_all | calc.under_all);
     assign  data.dif[0]     = (data.nb[3] > data.nb[4])? data.nb[3]-data.nb[4] : data.nb[4]-data.nb[3]; // [0] L-R

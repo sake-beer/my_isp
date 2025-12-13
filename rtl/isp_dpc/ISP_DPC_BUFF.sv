@@ -21,12 +21,9 @@ module ISP_DPC_BUFF
     typedef logic[P_BITS-1:0]   t_d;
     st_dpc_buf_ctrl     in      ;
     typedef struct packed {
-<<<<<<< HEAD
-=======
         logic           ren     ;
         logic           ren_d   ;
         logic           wen     ;
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
         logic           nce     ;
         logic           nwe     ;
         t_a             ad      ;
@@ -51,16 +48,6 @@ module ISP_DPC_BUFF
             t_a         ad      ;
             logic[2:0]  ren     ;
         } rd;
-<<<<<<< HEAD
-        struct packed {
-            logic[6:0]  ren_p   ;
-            logic[6:0]  ren     ;
-            logic[6:0]  ren_d   ;
-            logic[6:0]  wen_p   ;
-            logic[6:0]  wen     ;
-        } ram;
-=======
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     } ctrl;
     st_ram[6:0]         ram_p   ;
     st_ram[6:0]         ram     ;
@@ -90,29 +77,17 @@ module ISP_DPC_BUFF
 
 // Combination
     assign  ctrl.wr.en_p    = (in.wr.trig)? 1'b1 : (in.wr.done)? 1'b0 :  ctrl.wr.en;
-<<<<<<< HEAD
-    assign  ctrl.wr.wen     = (|ctrl.ram.wen);
-=======
     assign  ctrl.wr.wen     = ram[0].wen | ram[1].wen | ram[2].wen | ram[3].wen | ram[4].wen | ram[5].wen | ram[6].wen;
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     assign  ctrl.wr.ad_p    = (in.wr.trig)? 'd0 : (ctrl.wr.wen)? ctrl.wr.ad + 'd1 :  ctrl.wr.ad;
     assign  ctrl.rd.en_p    = (in.rd.trig)? 1'b1 : (out.done)? 1'b0 :  ctrl.rd.en;
     assign  ctrl.rd.ad_p    = (in.rd.trig)? 'd0 : (ctrl.rd.ren_d)? ctrl.rd.ad + 'd1 :  ctrl.rd.ad;
     always_comb begin
         for ( int i=0; i<7; i++ ) begin :loop_ram_ctrl
-<<<<<<< HEAD
-            ctrl.ram.wen_p[i]   = (in.wr.sel == i[2:0]) & in.wr.en;
-            ctrl.ram.ren_p[i]   = ((in.rd.sel[0] == i[2:0]) | (in.rd.sel[1] == i[2:0]) | (in.rd.sel[2] == i[2:0])) & in.rd.en;
-            ram_p[i].nce    = ~(ctrl.ram.wen_p[i] | ctrl.ram.ren_p[i]);
-            ram_p[i].nwe    = ~ctrl.ram.wen_p[i];
-            ram_p[i].ad     = (ctrl.ram.wen_p[i])? ctrl.wr.ad_p : ctrl.rd.ad_p;
-=======
             ram_p[i].wen    = (in.wr.sel == i[2:0]) & in.wr.en;
             ram_p[i].ren    = ((in.rd.sel[0] == i[2:0]) | (in.rd.sel[1] == i[2:0]) | (in.rd.sel[2] == i[2:0])) & in.rd.en;
             ram_p[i].nce    = ~(ram_p[i].wen | ram_p[i].ren);
             ram_p[i].nwe    = ~ram_p[i].wen;
             ram_p[i].ad     = (ram_p[i].wen)? ctrl.wr.ad_p : ctrl.rd.ad_p;
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
             ram_p[i].di     = in.wr.data;
         end
     end
@@ -184,21 +159,6 @@ module ISP_DPC_BUFF
         for ( genvar i=0; i<7; i++ ) begin :loop_ram_ff
             always_ff @( negedge RST_X or posedge CLK ) begin
                 if ( ~RST_X ) begin
-<<<<<<< HEAD
-                    ctrl.ram.ren[i]     <= 1'b0 ;
-                    ctrl.ram.ren_d[i]   <= 1'b0 ;
-                    ctrl.ram.wen[i]     <= 1'b0 ;
-                    ram[i].nce          <= 1'b1 ;
-                    ram[i].nwe          <= 1'b1 ;
-                    ram[i].ad           <= 'd0  ;
-                end else if ( ctrl.wr.en | ctrl.rd.en ) begin
-                    ctrl.ram.ren  [i]   <= ctrl.ram.ren_p[i];
-                    ctrl.ram.ren_d[i]   <= ctrl.ram.ren  [i];
-                    ctrl.ram.wen  [i]   <= ctrl.ram.wen_p[i];
-                    ram[i].nce          <= ram_p[i].nce   ;
-                    ram[i].nwe          <= ram_p[i].nwe   ;
-                    ram[i].ad           <= ram_p[i].ad    ;
-=======
                     ram[i].ren      <= 1'b0 ;
                     ram[i].ren_d    <= 1'b0 ;
                     ram[i].wen      <= 1'b0 ;
@@ -212,7 +172,6 @@ module ISP_DPC_BUFF
                     ram[i].nce      <= ram_p[i].nce   ;
                     ram[i].nwe      <= ram_p[i].nwe   ;
                     ram[i].ad       <= ram_p[i].ad    ;
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
                 end
             end
             always_ff @( negedge RST_X or posedge CLK ) begin
@@ -225,11 +184,7 @@ module ISP_DPC_BUFF
             always_ff @( negedge RST_X or posedge CLK ) begin
                 if ( ~RST_X ) begin
                     dq[i]           <= 'd0  ;
-<<<<<<< HEAD
-                end else if ( ctrl.ram.ren_d[i] ) begin
-=======
                 end else if ( ram[i].ren_d ) begin
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
                     dq[i]           <= dq_p[i]  ;
                 end
             end

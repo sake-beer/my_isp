@@ -14,13 +14,7 @@ private:
 };
 
 extern "C" int32_t my_timer_acquire();
-<<<<<<< HEAD
-extern "C" int32_t my_timer_reset( int32_t timer );
-extern "C" double  my_timer_val( int32_t timer );
-extern "C" int32_t my_timer_dispose( int32_t timer );
-=======
 extern "C" void    my_timer_reset( int32_t timer );
 extern "C" double  my_timer_val( int32_t timer );
 extern "C" void    my_timer_dispose( int32_t timer );
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
 

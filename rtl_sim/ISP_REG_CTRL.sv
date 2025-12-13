@@ -10,11 +10,7 @@ module ISP_REG_CTRL
     // output
     output      st_reg_ctrl  REG_CTRL
 );
-<<<<<<< HEAD
     localparam  P_REG_FILE  = "../config/reg.dat";
-=======
-    localparam  P_REG_FILE  = "config/reg.dat";
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     localparam  P_SETUP     = 30;
     localparam  P_WIDTH     = 40;
     localparam  P_HOLD      = 30;

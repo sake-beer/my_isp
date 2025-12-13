@@ -1,9 +1,5 @@
 
-<<<<<<< HEAD
-module top
-=======
 module TOP
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
     import PKG_REG::*;
     import PKG_ISP::*;
 ();
@@ -74,8 +70,4 @@ module TOP
     );
 
 
-<<<<<<< HEAD
-endmodule :top
-=======
 endmodule :TOP
->>>>>>> 498ffb963d490c0514baae2df76e765d591d737b
